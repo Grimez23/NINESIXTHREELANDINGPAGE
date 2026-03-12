@@ -1,0 +1,891 @@
+{\rtf1\ansi\ansicpg1252\cocoartf2865
+\cocoatextscaling0\cocoaplatform0{\fonttbl\f0\fswiss\fcharset0 Helvetica;}
+{\colortbl;\red255\green255\blue255;}
+{\*\expandedcolortbl;;}
+\paperw11900\paperh16840\margl1440\margr1440\vieww11520\viewh8400\viewkind0
+\pard\tx720\tx1440\tx2160\tx2880\tx3600\tx4320\tx5040\tx5760\tx6480\tx7200\tx7920\tx8640\pardirnatural\partightenfactor0
+
+\f0\fs24 \cf0 <!DOCTYPE html>\
+<html lang="en" class="scroll-smooth">\
+<head>\
+  <meta charset="UTF-8" />\
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />\
+  <title>NINE SIX THREE | Internal System Diagnostic V4.2</title>\
+\
+  <script src="https://cdn.tailwindcss.com"></script>\
+\
+  <link rel="preconnect" href="https://fonts.googleapis.com" />\
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />\
+  <link\
+    href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&family=Space+Grotesk:wght@300;400;500;600;700&display=swap"\
+    rel="stylesheet"\
+  />\
+\
+  <style>\
+    :root \{\
+      --emerald: #10b981;\
+      --teal: #14b8a6;\
+      --bg: #0a0a0a;\
+      --panel: #050505;\
+      --text: #e5e7eb;\
+      --muted: #9ca3af;\
+      --line: rgba(20, 184, 166, 0.18);\
+    \}\
+\
+    html \{\
+      scroll-behavior: smooth;\
+    \}\
+\
+    body \{\
+      font-family: "Inter", sans-serif;\
+      background-color: var(--bg);\
+      color: var(--text);\
+      overflow-x: hidden;\
+    \}\
+\
+    h1, h2, h3, h4, .font-heading \{\
+      font-family: "Space Grotesk", sans-serif;\
+      letter-spacing: -0.02em;\
+    \}\
+\
+    section[id] \{\
+      scroll-margin-top: 100px;\
+    \}\
+\
+    .blueprint-grid \{\
+      background-image:\
+        linear-gradient(to right, rgba(20, 184, 166, 0.05) 1px, transparent 1px),\
+        linear-gradient(to bottom, rgba(20, 184, 166, 0.05) 1px, transparent 1px);\
+      background-size: 40px 40px;\
+    \}\
+\
+    .blueprint-grid-fine \{\
+      background-image:\
+        linear-gradient(to right, rgba(20, 184, 166, 0.025) 1px, transparent 1px),\
+        linear-gradient(to bottom, rgba(20, 184, 166, 0.025) 1px, transparent 1px);\
+      background-size: 8px 8px;\
+    \}\
+\
+    .grain \{\
+      position: fixed;\
+      inset: 0;\
+      pointer-events: none;\
+      z-index: 40;\
+      opacity: 0.035;\
+      background-image:\
+        radial-gradient(circle at 20% 20%, rgba(255,255,255,0.08) 0 0.8px, transparent 1px),\
+        radial-gradient(circle at 80% 40%, rgba(255,255,255,0.06) 0 0.8px, transparent 1px),\
+        radial-gradient(circle at 40% 80%, rgba(255,255,255,0.05) 0 0.8px, transparent 1px),\
+        radial-gradient(circle at 70% 70%, rgba(255,255,255,0.04) 0 0.8px, transparent 1px);\
+      background-size: 120px 120px, 160px 160px, 140px 140px, 180px 180px;\
+    \}\
+\
+    .scanline \{\
+      position: fixed;\
+      top: 0;\
+      left: 0;\
+      width: 100%;\
+      height: 2px;\
+      background: linear-gradient(to right, transparent, rgba(16, 185, 129, 0.75), transparent);\
+      opacity: 0.18;\
+      z-index: 20;\
+      pointer-events: none;\
+      animation: scan 9s linear infinite;\
+    \}\
+\
+    @keyframes scan \{\
+      from \{ top: 0; \}\
+      to \{ top: 100vh; \}\
+    \}\
+\
+    .technical-border \{\
+      position: relative;\
+      border: 1px solid var(--line);\
+    \}\
+\
+    .technical-border::before \{\
+      content: "";\
+      position: absolute;\
+      top: -1px;\
+      left: -1px;\
+      width: 10px;\
+      height: 10px;\
+      border-top: 2px solid var(--emerald);\
+      border-left: 2px solid var(--emerald);\
+      pointer-events: none;\
+    \}\
+\
+    .technical-border::after \{\
+      content: "";\
+      position: absolute;\
+      bottom: -1px;\
+      right: -1px;\
+      width: 10px;\
+      height: 10px;\
+      border-bottom: 2px solid var(--emerald);\
+      border-right: 2px solid var(--emerald);\
+      pointer-events: none;\
+    \}\
+\
+    .glow-emerald \{\
+      box-shadow: 0 0 30px rgba(16, 185, 129, 0.12);\
+    \}\
+\
+    .gradient-accent \{\
+      background: linear-gradient(90deg, #2dd4bf 0%, #10b981 100%);\
+      -webkit-background-clip: text;\
+      background-clip: text;\
+      color: transparent;\
+    \}\
+\
+    .shimmer \{\
+      overflow: hidden;\
+      position: relative;\
+    \}\
+\
+    .shimmer::after \{\
+      content: "";\
+      position: absolute;\
+      inset: 0;\
+      width: 35%;\
+      background: linear-gradient(90deg, transparent, rgba(255,255,255,0.35), transparent);\
+      transform: translateX(-150%);\
+      animation: shimmer 2.5s infinite;\
+    \}\
+\
+    @keyframes shimmer \{\
+      to \{ transform: translateX(350%); \}\
+    \}\
+\
+    .signal-dot \{\
+      animation: pulseSoft 2s infinite;\
+    \}\
+\
+    @keyframes pulseSoft \{\
+      0%, 100% \{ transform: scale(1); opacity: 0.8; \}\
+      50% \{ transform: scale(1.15); opacity: 1; \}\
+    \}\
+\
+    .fade-up \{\
+      opacity: 0;\
+      transform: translateY(28px);\
+      transition: opacity 0.8s ease, transform 0.8s ease;\
+    \}\
+\
+    .fade-up.in-view \{\
+      opacity: 1;\
+      transform: translateY(0);\
+    \}\
+\
+    .card-lift \{\
+      transition: transform 0.3s ease, border-color 0.3s ease, box-shadow 0.3s ease;\
+    \}\
+\
+    .card-lift:hover \{\
+      transform: translateY(-6px);\
+      border-color: rgba(16, 185, 129, 0.45);\
+      box-shadow: 0 0 24px rgba(16, 185, 129, 0.06);\
+    \}\
+\
+    .glitch-hover:hover \{\
+      animation: glitch 0.3s cubic-bezier(.25,.46,.45,.94) both 1;\
+    \}\
+\
+    @keyframes glitch \{\
+      0% \{ transform: translate(0); \}\
+      20% \{ transform: translate(-2px, 2px); \}\
+      40% \{ transform: translate(-2px, -2px); \}\
+      60% \{ transform: translate(2px, 2px); \}\
+      80% \{ transform: translate(2px, -2px); \}\
+      100% \{ transform: translate(0); \}\
+    \}\
+\
+    .case-tab.active \{\
+      background: var(--emerald);\
+      color: black;\
+    \}\
+\
+    .case-panel \{\
+      display: none;\
+    \}\
+\
+    .case-panel.active \{\
+      display: block;\
+    \}\
+\
+    ::-webkit-scrollbar \{ width: 8px; \}\
+    ::-webkit-scrollbar-track \{ background: #050505; \}\
+    ::-webkit-scrollbar-thumb \{ background: #1f2937; \}\
+    ::-webkit-scrollbar-thumb:hover \{ background: var(--teal); \}\
+  </style>\
+</head>\
+\
+<body class="min-h-screen flex flex-col relative">\
+  <div class="grain"></div>\
+  <div class="blueprint-grid fixed inset-0 z-0"></div>\
+  <div class="blueprint-grid-fine fixed inset-0 z-0"></div>\
+  <div class="scanline"></div>\
+\
+  <!-- NAV -->\
+  <nav class="sticky top-0 z-30 border-b border-teal-900/50 bg-black/80 backdrop-blur-md">\
+    <div class="max-w-7xl mx-auto px-6 py-4 flex justify-between items-center">\
+      <div class="flex items-center space-x-3">\
+        <div class="w-8 h-8 border-2 border-emerald-500 flex items-center justify-center font-bold text-xs tracking-tighter">\
+          963\
+        </div>\
+        <span class="font-heading font-bold tracking-[0.2em] text-sm uppercase">Nine Six Three</span>\
+      </div>\
+\
+      <div class="hidden md:flex space-x-8 text-[10px] uppercase tracking-widest text-gray-400">\
+        <a href="#audience" class="hover:text-emerald-400 transition-colors">Audience</a>\
+        <a href="#problems" class="hover:text-emerald-400 transition-colors">Failure Signals</a>\
+        <a href="#map" class="hover:text-emerald-400 transition-colors">System Map</a>\
+        <a href="#case" class="hover:text-emerald-400 transition-colors">Case Analysis</a>\
+        <a href="#comparison" class="hover:text-emerald-400 transition-colors">Diagnostic</a>\
+        <a href="#framework" class="hover:text-emerald-400 transition-colors">Framework</a>\
+      </div>\
+\
+      <div>\
+        <span class="text-[10px] font-mono text-emerald-500">\uc0\u9679  SYSTEM ONLINE</span>\
+      </div>\
+    </div>\
+  </nav>\
+\
+  <main class="flex-grow relative z-10 pt-12 md:pt-20">\
+    <!-- HERO -->\
+    <section class="fade-up max-w-7xl mx-auto px-6 mb-32">\
+      <div class="grid grid-cols-1 lg:grid-cols-12 gap-12 items-start">\
+        <div class="lg:col-span-8">\
+          <div class="inline-block py-1 px-3 border border-emerald-500/30 bg-emerald-500/5 mb-6">\
+            <span class="font-mono text-[10px] tracking-[0.3em] text-emerald-500">\
+              INTERNAL SYSTEM DIAGNOSTIC V4.2\
+            </span>\
+          </div>\
+\
+          <h1 class="font-heading text-5xl md:text-7xl lg:text-8xl font-bold leading-[0.95] mb-8 tracking-tighter">\
+            Your Meta Ads\
+            <span class="gradient-accent italic">Aren\'92t Broken.</span><br />\
+            Your Acquisition<br />\
+            System Is.\
+          </h1>\
+\
+          <p class="text-lg md:text-xl text-gray-400 max-w-2xl mb-10 leading-relaxed">\
+            Most brands try to fix Meta performance at the ad level.\
+            The real failure usually sits deeper in the acquisition system.\
+            We diagnose signal, structure, funnel, and creative to identify what is blocking scale.\
+          </p>\
+\
+          <div class="flex flex-col sm:flex-row space-y-4 sm:space-y-0 sm:space-x-6 mb-16">\
+            <a\
+              href="#final-cta"\
+              class="inline-flex items-center justify-center px-8 py-5 bg-emerald-500 text-black font-bold uppercase tracking-widest text-xs hover:bg-emerald-400 transition-all active:scale-95 glow-emerald"\
+            >\
+              Request Diagnostic Audit\
+            </a>\
+\
+            <div class="flex items-center space-x-3 px-6 py-4 border border-teal-500/20 bg-teal-500/5">\
+              <div class="w-2 h-2 rounded-full bg-emerald-500 signal-dot"></div>\
+              <span class="font-mono text-[10px] text-teal-400">\
+                WAITLIST ACTIVE: 4 SLOTS REMAINING\
+              </span>\
+            </div>\
+          </div>\
+\
+          <!-- TELEMETRY -->\
+          <div class="grid grid-cols-1 md:grid-cols-3 gap-1 px-1 bg-teal-900/20 technical-border">\
+            <div class="p-8 bg-black/40 backdrop-blur-sm">\
+              <div class="text-xs font-mono text-teal-500 mb-2 tracking-widest uppercase">Systems Rebuilt</div>\
+              <div class="text-4xl font-heading font-bold text-white">23+</div>\
+              <div class="mt-4 w-full h-1 bg-teal-900/30">\
+                <div class="h-full bg-emerald-500" style="width: 75%"></div>\
+              </div>\
+            </div>\
+\
+            <div class="p-8 bg-black/40 backdrop-blur-sm">\
+              <div class="text-xs font-mono text-teal-500 mb-2 tracking-widest uppercase">Avg CPA Reduction</div>\
+              <div class="text-4xl font-heading font-bold text-white">32%</div>\
+              <div class="mt-4 w-full h-1 bg-teal-900/30">\
+                <div class="h-full bg-emerald-500" style="width: 62%"></div>\
+              </div>\
+            </div>\
+\
+            <div class="p-8 bg-black/40 backdrop-blur-sm">\
+              <div class="text-xs font-mono text-teal-500 mb-2 tracking-widest uppercase">Time To Diagnostic</div>\
+              <div class="text-4xl font-heading font-bold text-white">24 HOURS</div>\
+              <div class="mt-4 w-full h-1 bg-teal-900/30">\
+                <div class="h-full bg-emerald-500 shimmer"></div>\
+              </div>\
+            </div>\
+          </div>\
+        </div>\
+\
+        <!-- TERMINAL PANEL -->\
+        <div class="lg:col-span-4 hidden lg:block">\
+          <div class="p-6 border border-teal-900/50 bg-black/50 backdrop-blur-sm sticky top-28">\
+            <div class="flex justify-between items-center mb-6">\
+              <span class="text-[10px] font-mono text-gray-500">TERMINAL_LOG.TXT</span>\
+              <div class="flex space-x-1">\
+                <div class="w-2 h-2 rounded-full bg-red-500/60"></div>\
+                <div class="w-2 h-2 rounded-full bg-yellow-500/60"></div>\
+                <div class="w-2 h-2 rounded-full bg-green-500/60"></div>\
+              </div>\
+            </div>\
+\
+            <div class="space-y-4 font-mono text-[11px] text-gray-400">\
+              <p class="text-emerald-500">&gt; Initiating system scan...</p>\
+              <p>&gt; Analyzing pixel signal strength: <span class="text-red-500">DEGRADED</span></p>\
+              <p>&gt; Checking funnel integrity...</p>\
+              <p>&gt; Found 4 critical leaks in checkout flow</p>\
+              <p>&gt; Signal latency: 450ms <span class="text-red-500">(CRITICAL)</span></p>\
+              <p class="text-emerald-500">&gt; Diagnostics ready for deployment.</p>\
+\
+              <div class="pt-4 border-t border-teal-900/30 mt-4">\
+                <p class="mb-2">CURRENT SERVER LOAD:</p>\
+                <div class="w-full h-4 bg-teal-900/20 relative overflow-hidden">\
+                  <div class="absolute inset-y-0 left-0 bg-emerald-500/20 w-3/4"></div>\
+                  <div class="absolute inset-y-0 left-0 bg-emerald-500 w-2 shimmer"></div>\
+                </div>\
+              </div>\
+            </div>\
+          </div>\
+        </div>\
+      </div>\
+    </section>\
+\
+    <!-- WHO THIS SYSTEM IS FOR -->\
+    <section id="audience" class="fade-up max-w-7xl mx-auto px-6 mb-32">\
+      <div class="mb-16">\
+        <span class="font-mono text-xs text-emerald-500 tracking-widest uppercase">Target Profile</span>\
+        <h2 class="font-heading text-4xl md:text-5xl font-bold mt-4 tracking-tighter uppercase">\
+          Who This System Is For\
+        </h2>\
+      </div>\
+\
+      <div class="grid grid-cols-1 md:grid-cols-3 gap-6">\
+        <div class="technical-border bg-black/50 p-8 card-lift">\
+          <div class="text-[10px] font-mono text-emerald-500 tracking-widest uppercase mb-3">Spend Tier</div>\
+          <h3 class="font-heading text-2xl font-bold uppercase mb-4">5k to 50k Monthly Spend</h3>\
+          <p class="text-gray-400 leading-relaxed">\
+            Brands already investing in Meta who need structural diagnosis, not beginner-level setup advice.\
+          </p>\
+        </div>\
+\
+        <div class="technical-border bg-black/50 p-8 card-lift">\
+          <div class="text-[10px] font-mono text-emerald-500 tracking-widest uppercase mb-3">Growth State</div>\
+          <h3 class="font-heading text-2xl font-bold uppercase mb-4">Scaling Plateau</h3>\
+          <p class="text-gray-400 leading-relaxed">\
+            Teams seeing rising CPAs, unstable ROAS, weak signal quality, and growth that no longer compounds.\
+          </p>\
+        </div>\
+\
+        <div class="technical-border bg-black/50 p-8 card-lift">\
+          <div class="text-[10px] font-mono text-emerald-500 tracking-widest uppercase mb-3">Operator Mindset</div>\
+          <h3 class="font-heading text-2xl font-bold uppercase mb-4">Structural Fixes</h3>\
+          <p class="text-gray-400 leading-relaxed">\
+            Founders and operators who want root-cause analysis across tracking, funnel, creative, and campaign architecture.\
+          </p>\
+        </div>\
+      </div>\
+    </section>\
+\
+    <!-- PROBLEM SIGNALS -->\
+    <section id="problems" class="fade-up max-w-7xl mx-auto px-6 mb-32">\
+      <div class="mb-16">\
+        <span class="font-mono text-xs text-emerald-500 tracking-widest uppercase">Section 01 // Failure Analysis</span>\
+        <h2 class="font-heading text-4xl font-bold mt-4 uppercase tracking-tighter">Identify Your System Leakage</h2>\
+      </div>\
+\
+      <div class="grid grid-cols-1 md:grid-cols-2 gap-6">\
+        <div class="group p-8 technical-border bg-gradient-to-br from-black to-zinc-900 card-lift">\
+          <div class="flex justify-between items-start mb-12">\
+            <div class="w-12 h-12 flex items-center justify-center border border-teal-500/30 text-emerald-500 font-mono">01</div>\
+            <div class="text-right">\
+              <span class="text-[10px] font-mono text-red-500 block">STATUS: CRITICAL</span>\
+              <span class="text-[10px] font-mono text-gray-500 uppercase">Signal Degradation</span>\
+            </div>\
+          </div>\
+          <h3 class="font-heading text-2xl font-bold mb-4 uppercase tracking-tight">Rising Acquisition Costs</h3>\
+          <p class="text-gray-400 mb-8 leading-relaxed">\
+            Your CPMs aren't just rising; your efficiency is collapsing. We identify the specific signal corruption points causing Meta's algorithm to target low-intent audiences.\
+          </p>\
+          <div class="h-16 w-full flex items-end space-x-1">\
+            <div class="flex-grow bg-red-500/20 h-1/4 group-hover:h-3/4 transition-all duration-700"></div>\
+            <div class="flex-grow bg-red-500/20 h-2/4 group-hover:h-1/2 transition-all duration-700"></div>\
+            <div class="flex-grow bg-red-500/20 h-3/4 group-hover:h-1/4 transition-all duration-700"></div>\
+            <div class="flex-grow bg-emerald-500/20 h-4/4 group-hover:h-1/2 transition-all duration-700"></div>\
+            <div class="flex-grow bg-emerald-500/40 h-2/4 group-hover:h-3/4 transition-all duration-700"></div>\
+          </div>\
+        </div>\
+\
+        <div class="group p-8 technical-border bg-gradient-to-br from-black to-zinc-900 card-lift">\
+          <div class="flex justify-between items-start mb-12">\
+            <div class="w-12 h-12 flex items-center justify-center border border-teal-500/30 text-emerald-500 font-mono">02</div>\
+            <div class="text-right">\
+              <span class="text-[10px] font-mono text-emerald-500 block">STATUS: VOLATILE</span>\
+              <span class="text-[10px] font-mono text-gray-500 uppercase">Architecture Leak</span>\
+            </div>\
+          </div>\
+          <h3 class="font-heading text-2xl font-bold mb-4 uppercase tracking-tight">Testing Without Structure</h3>\
+          <p class="text-gray-400 mb-8 leading-relaxed">\
+            Launching ads without a scientific hypothesis is just gambling. Our framework implements a high-density creative testing protocol that guarantees statistical significance.\
+          </p>\
+          <div class="grid grid-cols-4 gap-2">\
+            <div class="h-1 bg-emerald-500/20 group-hover:bg-emerald-500 transition-colors duration-300"></div>\
+            <div class="h-1 bg-emerald-500/20 group-hover:bg-emerald-500 transition-colors duration-300"></div>\
+            <div class="h-1 bg-emerald-500/20 group-hover:bg-emerald-500 transition-colors duration-300"></div>\
+            <div class="h-1 bg-emerald-500/20 group-hover:bg-emerald-500 transition-colors duration-300"></div>\
+          </div>\
+        </div>\
+\
+        <div class="group p-8 technical-border bg-gradient-to-br from-black to-zinc-900 card-lift">\
+          <div class="flex justify-between items-start mb-12">\
+            <div class="w-12 h-12 flex items-center justify-center border border-teal-500/30 text-emerald-500 font-mono">03</div>\
+            <div class="text-right">\
+              <span class="text-[10px] font-mono text-yellow-500 block">STATUS: LEAKING</span>\
+              <span class="text-[10px] font-mono text-gray-500 uppercase">Conversion Friction</span>\
+            </div>\
+          </div>\
+          <h3 class="font-heading text-2xl font-bold mb-4 uppercase tracking-tight">Funnel Leakage</h3>\
+          <p class="text-gray-400 mb-8 leading-relaxed">\
+            Traffic is only half the battle. If your landing pages aren't converting at a 3%+ baseline, you're lighting money on fire. We map the friction points in your user journey.\
+          </p>\
+          <div class="relative w-full h-8 border border-white/10 overflow-hidden">\
+            <div class="absolute inset-0 bg-teal-500/10 group-hover:translate-x-full transition-transform duration-1000 ease-in-out"></div>\
+          </div>\
+        </div>\
+\
+        <div class="group p-8 technical-border bg-gradient-to-br from-black to-zinc-900 card-lift">\
+          <div class="flex justify-between items-start mb-12">\
+            <div class="w-12 h-12 flex items-center justify-center border border-teal-500/30 text-emerald-500 font-mono">04</div>\
+            <div class="text-right">\
+              <span class="text-[10px] font-mono text-emerald-400 block">STATUS: LAG</span>\
+              <span class="text-[10px] font-mono text-gray-500 uppercase">Competitive Delta</span>\
+            </div>\
+          </div>\
+          <h3 class="font-heading text-2xl font-bold mb-4 uppercase tracking-tight">Competitor Scaling</h3>\
+          <p class="text-gray-400 mb-8 leading-relaxed">\
+            Your competitors aren't just spending more\'97they're building better data moats. We implement the same high-level infrastructure used by the top 0.1% of brands.\
+          </p>\
+          <div class="flex space-x-2">\
+            <div class="w-3 h-3 rounded-full bg-emerald-500/20 group-hover:bg-emerald-500 animate-pulse"></div>\
+            <div class="w-3 h-3 rounded-full bg-emerald-500/20 group-hover:bg-emerald-500 animate-pulse"></div>\
+            <div class="w-3 h-3 rounded-full bg-emerald-500/20 group-hover:bg-emerald-500 animate-pulse"></div>\
+          </div>\
+        </div>\
+      </div>\
+    </section>\
+\
+    <!-- SYSTEM FAILURE MAP -->\
+    <section id="map" class="fade-up relative py-32 bg-zinc-900/30 overflow-hidden border-y border-teal-900/30">\
+      <div class="max-w-7xl mx-auto px-6 relative z-10">\
+        <div class="text-center mb-24">\
+          <span class="font-mono text-xs text-emerald-500 tracking-widest uppercase">System Schematic</span>\
+          <h2 class="font-heading text-4xl md:text-6xl font-bold mt-4 tracking-tighter uppercase">Anatomy of System Failure</h2>\
+        </div>\
+\
+        <div class="relative max-w-4xl mx-auto h-[600px]">\
+          <div class="absolute top-1/2 left-1/2 -translate-x-1/2 -translate-y-1/2 w-48 h-48 border-2 border-teal-500/20 rounded-full flex items-center justify-center z-20 bg-black/80 backdrop-blur-xl">\
+            <div class="w-32 h-32 border border-emerald-500 rounded-full animate-ping opacity-20 absolute"></div>\
+            <div class="text-center">\
+              <div class="text-[10px] font-mono text-emerald-500 mb-1">CORE ENGINE</div>\
+              <div class="text-xl font-heading font-bold tracking-widest uppercase">ACQUISITION</div>\
+            </div>\
+          </div>\
+\
+          <svg class="absolute inset-0 w-full h-full pointer-events-none" viewBox="0 0 800 600">\
+            <path d="M400 300 L200 150" stroke="rgba(20, 184, 166, 0.2)" stroke-width="1" fill="none" />\
+            <path d="M400 300 L600 150" stroke="rgba(20, 184, 166, 0.2)" stroke-width="1" fill="none" />\
+            <path d="M400 300 L200 450" stroke="rgba(20, 184, 166, 0.2)" stroke-width="1" fill="none" />\
+            <path d="M400 300 L600 450" stroke="rgba(20, 184, 166, 0.2)" stroke-width="1" fill="none" />\
+\
+            <circle r="3" fill="#10B981">\
+              <animateMotion dur="3s" repeatCount="indefinite" path="M400 300 L200 150" />\
+            </circle>\
+            <circle r="3" fill="#10B981">\
+              <animateMotion dur="4s" repeatCount="indefinite" path="M400 300 L600 150" />\
+            </circle>\
+            <circle r="3" fill="#10B981">\
+              <animateMotion dur="2.5s" repeatCount="indefinite" path="M400 300 L200 450" />\
+            </circle>\
+            <circle r="3" fill="#10B981">\
+              <animateMotion dur="5s" repeatCount="indefinite" path="M400 300 L600 450" />\
+            </circle>\
+          </svg>\
+\
+          <div class="absolute top-10 left-10 w-48 p-4 technical-border bg-black/60 hover:border-emerald-500 transition-all cursor-crosshair">\
+            <div class="text-[10px] font-mono text-emerald-500 mb-1">NODE 01</div>\
+            <h4 class="font-heading font-bold uppercase mb-2">Signal Corruption</h4>\
+            <p class="text-[10px] text-gray-500 uppercase leading-tight">Mismatched conversion events destroying pixel accuracy.</p>\
+          </div>\
+\
+          <div class="absolute top-10 right-10 w-48 p-4 technical-border bg-black/60 hover:border-emerald-500 transition-all cursor-crosshair">\
+            <div class="text-[10px] font-mono text-emerald-500 mb-1">NODE 02</div>\
+            <h4 class="font-heading font-bold uppercase mb-2">Structural Fragmentation</h4>\
+            <p class="text-[10px] text-gray-500 uppercase leading-tight">Disconnected campaign tiers fighting for same auctions.</p>\
+          </div>\
+\
+          <div class="absolute bottom-10 left-10 w-48 p-4 technical-border bg-black/60 hover:border-emerald-500 transition-all cursor-crosshair">\
+            <div class="text-[10px] font-mono text-emerald-500 mb-1">NODE 03</div>\
+            <h4 class="font-heading font-bold uppercase mb-2">Funnel Compression</h4>\
+            <p class="text-[10px] text-gray-500 uppercase leading-tight">Inability to articulate value proposition quickly.</p>\
+          </div>\
+\
+          <div class="absolute bottom-10 right-10 w-48 p-4 technical-border bg-black/60 hover:border-emerald-500 transition-all cursor-crosshair">\
+            <div class="text-[10px] font-mono text-emerald-500 mb-1">NODE 04</div>\
+            <h4 class="font-heading font-bold uppercase mb-2">Creative Exhaustion</h4>\
+            <p class="text-[10px] text-gray-500 uppercase leading-tight">Frequency burnout without rapid iteration cycles.</p>\
+          </div>\
+        </div>\
+      </div>\
+    </section>\
+\
+    <!-- COMPARISON -->\
+    <section id="comparison" class="fade-up max-w-7xl mx-auto px-6 py-32">\
+      <div class="mb-16 text-center">\
+        <span class="font-mono text-xs text-emerald-500 tracking-widest uppercase">Diagnostic Method</span>\
+        <h2 class="font-heading text-4xl md:text-5xl font-bold mt-4 uppercase tracking-tighter">\
+          Standard Audit vs Nine Six Three\
+        </h2>\
+      </div>\
+\
+      <div class="grid grid-cols-1 lg:grid-cols-2 gap-6">\
+        <div class="technical-border bg-black/50 p-8">\
+          <div class="text-[10px] font-mono text-red-400 tracking-widest uppercase mb-4">Standard Audit // Symptomatic</div>\
+          <h3 class="font-heading text-2xl font-bold uppercase mb-6">What Most Agencies Do</h3>\
+          <ul class="space-y-5 text-gray-400">\
+            <li>\
+              <div class="text-white font-medium mb-1">Report high CPM</div>\
+              <div class="text-sm">Observes symptoms without isolating structural causes.</div>\
+            </li>\
+            <li>\
+              <div class="text-white font-medium mb-1">Note declining ROAS</div>\
+              <div class="text-sm">Backward-looking metrics with no system diagnosis.</div>\
+            </li>\
+            <li>\
+              <div class="text-white font-medium mb-1">Suggest new audiences</div>\
+              <div class="text-sm">Manual targeting used as a temporary band-aid.</div>\
+            </li>\
+            <li>\
+              <div class="text-white font-medium mb-1">Recommend testing more ads</div>\
+              <div class="text-sm">Volume without a learning framework.</div>\
+            </li>\
+          </ul>\
+        </div>\
+\
+        <div class="technical-border bg-black/50 p-8">\
+          <div class="text-[10px] font-mono text-emerald-500 tracking-widest uppercase mb-4">Nine Six Three // Root Cause</div>\
+          <h3 class="font-heading text-2xl font-bold uppercase mb-6">What We Diagnose</h3>\
+          <ul class="space-y-5 text-gray-300">\
+            <li>\
+              <div class="text-white font-medium mb-1">Signal fragmentation across domains</div>\
+              <div class="text-sm text-gray-400">Audit pixel, CAPI, deduplication, and event match quality.</div>\
+            </li>\
+            <li>\
+              <div class="text-white font-medium mb-1">Campaign architecture blocking learning</div>\
+              <div class="text-sm text-gray-400">Rebuild data density and stabilize optimization behavior.</div>\
+            </li>\
+            <li>\
+              <div class="text-white font-medium mb-1">Landing page friction killing conversion</div>\
+              <div class="text-sm text-gray-400">Forensic analysis of the conversion environment and offer clarity.</div>\
+            </li>\
+            <li>\
+              <div class="text-white font-medium mb-1">Creative testing velocity issues</div>\
+              <div class="text-sm text-gray-400">Implement structured modular testing instead of random iteration.</div>\
+            </li>\
+          </ul>\
+        </div>\
+      </div>\
+    </section>\
+\
+    <!-- CASE STUDY -->\
+    <section id="case" class="fade-up max-w-7xl mx-auto px-6 py-32">\
+      <div class="mb-16 flex flex-col md:flex-row md:items-end justify-between gap-8">\
+        <div>\
+          <span class="font-mono text-xs text-emerald-500 tracking-widest uppercase">Case History #812</span>\
+          <h2 class="font-heading text-4xl font-bold mt-4 uppercase tracking-tighter">Comparative Performance</h2>\
+        </div>\
+\
+        <div class="flex bg-zinc-900 p-1 border border-teal-900/50">\
+          <button class="case-tab active px-6 py-2 text-xs font-bold uppercase transition-all" data-target="before-panel">\
+            Fragmented State\
+          </button>\
+          <button class="case-tab px-6 py-2 text-xs font-bold uppercase transition-all text-gray-500" data-target="after-panel">\
+            963 Protocol\
+          </button>\
+        </div>\
+      </div>\
+\
+      <div class="grid grid-cols-1 lg:grid-cols-2 gap-1 px-1 bg-teal-900/20 border border-teal-900/50">\
+        <div class="p-12 bg-black/50">\
+          <h3 class="font-mono text-xs text-teal-500 mb-8 tracking-[0.3em] uppercase">Architecture Overview</h3>\
+\
+          <div id="before-panel" class="case-panel active space-y-8">\
+            <div class="flex items-center space-x-6">\
+              <div class="w-12 h-12 border border-red-500/30 flex items-center justify-center text-red-500">\'d7</div>\
+              <div>\
+                <div class="text-sm font-bold text-gray-400 uppercase">Tracking Protocol</div>\
+                <div class="text-lg">Fragmented Pixel / No CAPI</div>\
+              </div>\
+            </div>\
+            <div class="flex items-center space-x-6">\
+              <div class="w-12 h-12 border border-red-500/30 flex items-center justify-center text-red-500">\'d7</div>\
+              <div>\
+                <div class="text-sm font-bold text-gray-400 uppercase">Account Structure</div>\
+                <div class="text-lg">24+ Campaigns / Overlap 45%</div>\
+              </div>\
+            </div>\
+            <div class="flex items-center space-x-6">\
+              <div class="w-12 h-12 border border-red-500/30 flex items-center justify-center text-red-500">\'d7</div>\
+              <div>\
+                <div class="text-sm font-bold text-gray-400 uppercase">Primary KPI</div>\
+                <div class="text-lg">CPL $94.12 (AOV $110)</div>\
+              </div>\
+            </div>\
+          </div>\
+\
+          <div id="after-panel" class="case-panel space-y-8">\
+            <div class="flex items-center space-x-6">\
+              <div class="w-12 h-12 border border-emerald-500/30 flex items-center justify-center text-emerald-500">\uc0\u10003 </div>\
+              <div>\
+                <div class="text-sm font-bold text-gray-400 uppercase">Tracking Protocol</div>\
+                <div class="text-lg">Centralized Signal / Full CAPI</div>\
+              </div>\
+            </div>\
+            <div class="flex items-center space-x-6">\
+              <div class="w-12 h-12 border border-emerald-500/30 flex items-center justify-center text-emerald-500">\uc0\u10003 </div>\
+              <div>\
+                <div class="text-sm font-bold text-gray-400 uppercase">Account Structure</div>\
+                <div class="text-lg">Consolidated Multi-Stage / 0% Overlap</div>\
+              </div>\
+            </div>\
+            <div class="flex items-center space-x-6">\
+              <div class="w-12 h-12 border border-emerald-500/30 flex items-center justify-center text-emerald-500">\uc0\u10003 </div>\
+              <div>\
+                <div class="text-sm font-bold text-gray-400 uppercase">Primary KPI</div>\
+                <div class="text-lg">6x ROAS (Scalable Baseline)</div>\
+              </div>\
+            </div>\
+          </div>\
+        </div>\
+\
+        <div class="p-12 bg-zinc-900/50 flex flex-col justify-center border-l border-teal-900/50">\
+          <div class="text-[10px] font-mono text-gray-500 mb-8 uppercase tracking-widest">Signal Density Output</div>\
+          <div class="relative w-full h-48 border border-white/5 flex items-end justify-between p-4">\
+            <div class="w-8 bg-red-500/10 h-[20%] transition-all duration-500 case-bar"></div>\
+            <div class="w-8 bg-red-500/10 h-[35%] transition-all duration-500 case-bar"></div>\
+            <div class="w-8 bg-red-500/10 h-[15%] transition-all duration-500 case-bar"></div>\
+            <div class="w-8 bg-red-500/10 h-[45%] transition-all duration-500 case-bar"></div>\
+            <div class="w-8 bg-red-500/10 h-[25%] transition-all duration-500 case-bar"></div>\
+          </div>\
+          <div class="mt-8 text-center">\
+            <span id="case-status" class="text-xs font-mono text-red-500 tracking-widest uppercase">\
+              DATA LOSS DETECTED\
+            </span>\
+          </div>\
+        </div>\
+      </div>\
+    </section>\
+\
+    <!-- FRAMEWORK -->\
+    <section id="framework" class="fade-up max-w-7xl mx-auto px-6 mb-32">\
+      <div class="text-center mb-24">\
+        <span class="font-mono text-xs text-emerald-500 tracking-widest uppercase">The Operating System</span>\
+        <h2 class="font-heading text-4xl md:text-6xl font-bold mt-4 tracking-tighter uppercase italic">Phase Execution</h2>\
+      </div>\
+\
+      <div class="grid grid-cols-1 md:grid-cols-4 gap-8">\
+        <div class="group relative pt-12 text-center">\
+          <div class="absolute top-0 left-1/2 -translate-x-1/2 w-8 h-8 rounded-full border border-teal-500/50 flex items-center justify-center font-mono text-[10px] text-teal-500 group-hover:bg-emerald-500 group-hover:text-black transition-all">01</div>\
+          <h4 class="font-heading font-bold text-xl uppercase mb-4 group-hover:text-emerald-500 transition-colors">Research</h4>\
+          <p class="text-xs text-gray-500 uppercase tracking-wide px-4">Deep demographic indexing and competitive signal capture.</p>\
+        </div>\
+\
+        <div class="group relative pt-12 text-center">\
+          <div class="absolute top-0 left-1/2 -translate-x-1/2 w-8 h-8 rounded-full border border-teal-500/50 flex items-center justify-center font-mono text-[10px] text-teal-500 group-hover:bg-emerald-500 group-hover:text-black transition-all">02</div>\
+          <h4 class="font-heading font-bold text-xl uppercase mb-4 group-hover:text-emerald-500 transition-colors">Diagnostic</h4>\
+          <p class="text-xs text-gray-500 uppercase tracking-wide px-4">Stress-testing account architecture and signal health.</p>\
+        </div>\
+\
+        <div class="group relative pt-12 text-center">\
+          <div class="absolute top-0 left-1/2 -translate-x-1/2 w-8 h-8 rounded-full border border-teal-500/50 flex items-center justify-center font-mono text-[10px] text-teal-500 group-hover:bg-emerald-500 group-hover:text-black transition-all">03</div>\
+          <h4 class="font-heading font-bold text-xl uppercase mb-4 group-hover:text-emerald-500 transition-colors">Conversion</h4>\
+          <p class="text-xs text-gray-500 uppercase tracking-wide px-4">Landing page hardening and offer re-alignment.</p>\
+        </div>\
+\
+        <div class="group relative pt-12 text-center">\
+          <div class="absolute top-0 left-1/2 -translate-x-1/2 w-8 h-8 rounded-full border border-teal-500/50 flex items-center justify-center font-mono text-[10px] text-teal-500 group-hover:bg-emerald-500 group-hover:text-black transition-all">04</div>\
+          <h4 class="font-heading font-bold text-xl uppercase mb-4 group-hover:text-emerald-500 transition-colors">Execution</h4>\
+          <p class="text-xs text-gray-500 uppercase tracking-wide px-4">Scaled spend deployment with 24/7 terminal monitoring.</p>\
+        </div>\
+      </div>\
+    </section>\
+\
+    <!-- DELIVERABLES -->\
+    <section class="fade-up max-w-7xl mx-auto px-6 mb-32">\
+      <div class="mb-16">\
+        <span class="font-mono text-xs text-emerald-500 tracking-widest uppercase">Diagnostic Output</span>\
+        <h2 class="font-heading text-4xl md:text-5xl font-bold mt-4 uppercase tracking-tighter">\
+          What The Audit Produces\
+        </h2>\
+      </div>\
+\
+      <div class="grid grid-cols-1 md:grid-cols-3 gap-8">\
+        <div class="technical-border p-8 bg-black card-lift">\
+          <div class="mb-8 opacity-20">\
+            <svg width="40" height="40" viewBox="0 0 40 40" fill="none" xmlns="http://www.w3.org/2000/svg">\
+              <rect x="5" y="5" width="30" height="30" stroke="white" stroke-width="2"/>\
+              <path d="M5 20H35" stroke="white" stroke-width="2"/>\
+              <path d="M20 5V35" stroke="white" stroke-width="2"/>\
+            </svg>\
+          </div>\
+          <h3 class="font-heading text-xl font-bold mb-4 uppercase">Market Intelligence Report</h3>\
+          <p class="text-gray-500 text-sm mb-6">\
+            A complete breakdown of competitor messaging, funnel mechanics, and estimated spend density.\
+          </p>\
+          <div class="font-mono text-[10px] text-emerald-500">PDF_FORMAT // 42 PAGES</div>\
+        </div>\
+\
+        <div class="technical-border p-8 bg-black card-lift">\
+          <div class="mb-8 opacity-20">\
+            <svg width="40" height="40" viewBox="0 0 40 40" fill="none" xmlns="http://www.w3.org/2000/svg">\
+              <circle cx="20" cy="20" r="15" stroke="white" stroke-width="2"/>\
+              <path d="M20 10V20L30 30" stroke="white" stroke-width="2"/>\
+            </svg>\
+          </div>\
+          <h3 class="font-heading text-xl font-bold mb-4 uppercase">System Diagnostic Audit</h3>\
+          <p class="text-gray-500 text-sm mb-6">\
+            Line-by-line verification of pixel, CAPI, and tracking architecture with a prioritized fix list.\
+          </p>\
+          <div class="font-mono text-[10px] text-emerald-500">JSON_EXPORT // LIVE_LINK</div>\
+        </div>\
+\
+        <div class="technical-border p-8 bg-black card-lift">\
+          <div class="mb-8 opacity-20">\
+            <svg width="40" height="40" viewBox="0 0 40 40" fill="none" xmlns="http://www.w3.org/2000/svg">\
+              <path d="M5 5L35 35M35 5L5 35" stroke="white" stroke-width="2"/>\
+            </svg>\
+          </div>\
+          <h3 class="font-heading text-xl font-bold mb-4 uppercase">Creative Architecture Plan</h3>\
+          <p class="text-gray-500 text-sm mb-6">\
+            The visual blueprint for your next 90 days of content, including hooks, angles, and production briefs.\
+          </p>\
+          <div class="font-mono text-[10px] text-emerald-500">CANVAS_MODULE // VIDEO_RECAP</div>\
+        </div>\
+      </div>\
+    </section>\
+\
+    <!-- FINAL CTA -->\
+    <section id="final-cta" class="fade-up max-w-7xl mx-auto px-6 mb-32">\
+      <div class="technical-border bg-emerald-500 p-12 md:p-24 text-center overflow-hidden relative">\
+        <div class="absolute inset-0 blueprint-grid opacity-20"></div>\
+        <div class="relative z-10">\
+          <h2 class="font-heading text-4xl md:text-7xl font-bold text-black mb-12 uppercase tracking-tighter">\
+            Identify What Is <br />Blocking Your Scale.\
+          </h2>\
+          <a\
+            href="mailto:hello@example.com?subject=NINE%20SIX%20THREE%20Diagnostic%20Request"\
+            class="inline-flex bg-black text-emerald-500 px-12 py-6 font-bold uppercase tracking-widest hover:bg-zinc-900 transition-all text-lg glitch-hover"\
+          >\
+            Request Diagnostic Audit\
+          </a>\
+          <p class="mt-8 text-black/60 font-mono text-xs uppercase tracking-widest">\
+            SYSTEM INTAKE // INITIAL REVIEW DELIVERED WITHIN 24 HOURS\
+          </p>\
+        </div>\
+      </div>\
+    </section>\
+  </main>\
+\
+  <footer class="relative z-10 border-t border-teal-900/50 py-12 px-6">\
+    <div class="max-w-7xl mx-auto flex flex-col md:flex-row justify-between items-center gap-8">\
+      <div class="flex items-center space-x-3">\
+        <div class="w-6 h-6 border border-emerald-500 flex items-center justify-center font-bold text-[8px] tracking-tighter">963</div>\
+        <span class="text-[10px] tracking-widest text-gray-500">\
+          \'a9 2024 NINE SIX THREE SYSTEMICS LLC. ALL RIGHTS RESERVED.\
+        </span>\
+      </div>\
+\
+      <div class="flex space-x-6 font-mono text-[10px] text-gray-500 uppercase">\
+        <a href="#" class="hover:text-emerald-500 transition-colors">Privacy_Protocol</a>\
+        <a href="#" class="hover:text-emerald-500 transition-colors">System_Terms</a>\
+        <a href="#" class="hover:text-emerald-500 transition-colors">Encrypted_Access</a>\
+      </div>\
+    </div>\
+  </footer>\
+\
+  <script>\
+    // scroll reveal\
+    document.addEventListener("DOMContentLoaded", () => \{\
+      const observer = new IntersectionObserver(\
+        (entries) => \{\
+          entries.forEach((entry) => \{\
+            if (entry.isIntersecting) \{\
+              entry.target.classList.add("in-view");\
+            \}\
+          \});\
+        \},\
+        \{ threshold: 0.12 \}\
+      );\
+\
+      document.querySelectorAll(".fade-up").forEach((el) => observer.observe(el));\
+\
+      // case study tabs\
+      const tabs = document.querySelectorAll(".case-tab");\
+      const beforePanel = document.getElementById("before-panel");\
+      const afterPanel = document.getElementById("after-panel");\
+      const caseStatus = document.getElementById("case-status");\
+      const bars = document.querySelectorAll(".case-bar");\
+\
+      function setBeforeState() \{\
+        beforePanel.classList.add("active");\
+        afterPanel.classList.remove("active");\
+        caseStatus.textContent = "DATA LOSS DETECTED";\
+        caseStatus.className = "text-xs font-mono text-red-500 tracking-widest uppercase";\
+\
+        const heights = ["20%", "35%", "15%", "45%", "25%"];\
+        bars.forEach((bar, i) => \{\
+          bar.style.height = heights[i];\
+          bar.classList.remove("bg-emerald-500");\
+          bar.classList.add("bg-red-500/20");\
+        \});\
+      \}\
+\
+      function setAfterState() \{\
+        afterPanel.classList.add("active");\
+        beforePanel.classList.remove("active");\
+        caseStatus.textContent = "OPTIMIZED DATA STREAM";\
+        caseStatus.className = "text-xs font-mono text-emerald-500 tracking-widest uppercase";\
+\
+        const heights = ["80%", "95%", "75%", "85%", "100%"];\
+        bars.forEach((bar, i) => \{\
+          bar.style.height = heights[i];\
+          bar.classList.remove("bg-red-500/20");\
+          bar.classList.add("bg-emerald-500");\
+        \});\
+      \}\
+\
+      tabs.forEach((tab) => \{\
+        tab.addEventListener("click", () => \{\
+          tabs.forEach((t) => \{\
+            t.classList.remove("active");\
+            t.classList.add("text-gray-500");\
+          \});\
+\
+          tab.classList.add("active");\
+          tab.classList.remove("text-gray-500");\
+\
+          if (tab.dataset.target === "before-panel") \{\
+            setBeforeState();\
+          \} else \{\
+            setAfterState();\
+          \}\
+        \});\
+      \});\
+\
+      setBeforeState();\
+      tabs[0].classList.add("active");\
+      tabs[0].classList.remove("text-gray-500");\
+    \});\
+  </script>\
+</body>\
+</html>}
